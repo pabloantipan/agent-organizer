@@ -113,11 +113,16 @@ func Parse(raw []byte, getenv func(string) string, now time.Time) (Record, error
 	if r.Model == "" {
 		r.Model = in.Model.ID
 	}
+	// The fill is the tokens over the window, the same two numbers the line
+	// prints beside it. Claude Code's used_percentage is measured against
+	// 400k, not the 1M window (86% beside 344k/1000k on 2026-12-21, the
+	// transcript holding 344k), so it misled Pablo and Argos; it is used
+	// only when no window size came (Hephaistos for Pablo, 2026-12-21).
 	switch {
-	case in.ContextWindow.UsedPercentage != nil:
-		r.UsedPercent = *in.ContextWindow.UsedPercentage
 	case r.WindowSize > 0:
 		r.UsedPercent = 100 * float64(r.InputTokens) / float64(r.WindowSize)
+	case in.ContextWindow.UsedPercentage != nil:
+		r.UsedPercent = *in.ContextWindow.UsedPercentage
 	}
 	return r, nil
 }

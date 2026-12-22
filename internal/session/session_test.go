@@ -116,7 +116,7 @@ func TestParse(t *testing.T) {
 	if r.Cwd != "/work/repo" || r.Transcript != "/home/agent/.claude/projects/-work-repo/00000000-0000-4000-8000-000000000000.jsonl" {
 		t.Errorf("paths: %+v", r)
 	}
-	if r.UsedPercent != 12 || r.InputTokens != 118114 || r.WindowSize != 1000000 || r.Model != "Opus 5.5" || r.CostUSD != 1.25 {
+	if r.UsedPercent != 11.8114 || r.InputTokens != 118114 || r.WindowSize != 1000000 || r.Model != "Opus 5.5" || r.CostUSD != 1.25 {
 		t.Errorf("usage: %+v", r)
 	}
 	if r.UpdatedAt != now {
